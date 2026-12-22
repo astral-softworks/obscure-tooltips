@@ -4,8 +4,8 @@ import dev.obscuria.tooltips.client.component.BlankComponent;
 import dev.obscuria.tooltips.client.tooltip.TooltipDefinition;
 import dev.obscuria.tooltips.client.tooltip.TooltipLabel;
 import dev.obscuria.tooltips.client.tooltip.TooltipStyle;
-import net.minecraft.Util;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.util.Util;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
@@ -46,18 +46,18 @@ public abstract class TooltipState {
         particles.add(particle);
     }
 
-    public void renderPanel(GuiGraphics graphics, Vector2ic pos, int width, int height) {
+    public void renderPanel(GuiGraphicsExtractor graphics, Vector2ic pos, int width, int height) {
         if (style.panel().isEmpty()) return;
         style.panel().get().render(graphics, pos.x(), pos.y(), width, height);
     }
 
-    public void renderEffects(GuiGraphics graphics, Vector2ic pos, int width, int height) {
+    public void renderEffects(GuiGraphicsExtractor graphics, Vector2ic pos, int width, int height) {
         for (var effect : style.effects()) {
             effect.renderBack(this, graphics, pos.x(), pos.y(), width, height);
         }
     }
 
-    public void renderFrame(GuiGraphics graphics, Vector2ic pos, int width, int height) {
+    public void renderFrame(GuiGraphicsExtractor graphics, Vector2ic pos, int width, int height) {
         if (style.frame().isEmpty()) return;
         style.frame().get().render(graphics, pos.x(), pos.y(), width, height);
     }

@@ -1,15 +1,16 @@
 package dev.obscuria.tooltips.client.tooltip;
 
-import dev.obscuria.fragmentum.content.util.easing.Easing;
+import dev.obscuria.tooltips.client.Easing;
 import dev.obscuria.tooltips.client.TooltipState;
 import dev.obscuria.tooltips.config.ClientConfig;
-import lombok.Getter;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.util.Mth;
 
 public final class TooltipScroll {
 
-    @Getter private static float scroll;
+    private static float scroll;
+
+    public static float getScroll() { return scroll; }
 
     private static boolean isActive;
     private static int maxScroll;

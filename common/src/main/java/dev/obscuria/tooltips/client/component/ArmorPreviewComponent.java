@@ -1,41 +1,26 @@
 package dev.obscuria.tooltips.client.component;
 
-import com.mojang.blaze3d.platform.Lighting;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.world.entity.decoration.ArmorStand;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
 
 public record ArmorPreviewComponent(ArmorStand armorStand) implements ClientTooltipComponent {
+    @Override public int getHeight(Font font) { return 64; }
+    @Override public int getWidth(Font font) { return 40; }
 
     @Override
-    public int getHeight() {
-        return 64;
-    }
-
-    @Override
-    public int getWidth(Font font) {
-        return 40;
-    }
-
-    @Override
-    @SuppressWarnings("deprecation")
-    public void renderImage(Font font, int x, int y, GuiGraphics graphics) {
-
-        graphics.drawManaged(() -> {
-            graphics.pose().translate(x + 18, y + 57, 500f);
-            graphics.pose().scale(-30, -30, 30);
-            graphics.pose().mulPose(Axis.XP.rotationDegrees(25));
-            graphics.pose().mulPose(Axis.YP.rotationDegrees((float) (System.currentTimeMillis() / 1000.0 % 360.0) * 20f));
-            Lighting.setupForEntityInInventory();
-            final var dispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
-            dispatcher.setRenderShadow(false);
-            RenderSystem.runAsFancy(() -> dispatcher.render(armorStand, 0.0D, 0.0D, 0.0D, 0.0F, 1.0F, graphics.pose(), graphics.bufferSource(), 15728880));
-            dispatcher.setRenderShadow(true);
-            Lighting.setupFor3DItems();
-        });
+    public void extractImage(Font font, int x, int y, int width, int height, GuiGraphicsExtractor graphics) {
+        var state = Minecraft.getInstance().getEntityRenderDispatcher().extractEntity(armorStand, 1f);
+        if (state instanceof LivingEntityRenderState living) {
+            living.bodyRot = (System.currentTimeMillis() % 18000L) / 50f;
+            living.yRot = 0f;
+        }
+        var orientation = new Quaternionf().rotateZ((float) Math.PI).rotateX((float) Math.toRadians(25));
+        graphics.entity(state, 30f, new Vector3f(0f, state.boundingBoxHeight / 2f, 0f), orientation, null, x, y, x + 40, y + 64);
     }
 }

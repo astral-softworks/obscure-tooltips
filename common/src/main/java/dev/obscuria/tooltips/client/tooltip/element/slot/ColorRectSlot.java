@@ -2,10 +2,10 @@ package dev.obscuria.tooltips.client.tooltip.element.slot;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import dev.obscuria.fragmentum.content.util.color.ARGB;
+import dev.obscuria.tooltips.client.color.ARGB;
 import dev.obscuria.tooltips.client.tooltip.element.QuadPalette;
 import dev.obscuria.tooltips.client.tooltip.particle.GraphicUtils;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 public record ColorRectSlot(
         QuadPalette palette,
@@ -20,7 +20,7 @@ public record ColorRectSlot(
     }
 
     @Override
-    public void render(GuiGraphics graphics, int x, int y, int width, int height) {
+    public void render(GuiGraphicsExtractor graphics, int x, int y, int width, int height) {
         GraphicUtils.drawRect(graphics, x + 1, y + 1, width - 2, height - 2, palette);
         GraphicUtils.drawHLine(graphics, x + 1, y, width - 2, borders, borders);
         GraphicUtils.drawHLine(graphics, x + 1, y + height - 1, width - 2, borders, borders);

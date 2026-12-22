@@ -20,7 +20,7 @@ public abstract class AbstractHeaderLayout<T extends TooltipState> implements To
         final @Nullable var title = extractFirstText(components);
         if (title == null) return components;
         final var label = state.createLabel();
-        final var drawDelimiter = !components.isEmpty() && !isZeroHeight(components);
+        final var drawDelimiter = !components.isEmpty() && !isZeroHeight(components, font);
         components.addFirst(new HeaderComponent(drawDelimiter, state, title, label));
         return components;
     }
@@ -33,7 +33,7 @@ public abstract class AbstractHeaderLayout<T extends TooltipState> implements To
         return null;
     }
 
-    private boolean isZeroHeight(List<ClientTooltipComponent> components) {
-        return components.stream().mapToInt(ClientTooltipComponent::getHeight).sum() <= 0;
+    private boolean isZeroHeight(List<ClientTooltipComponent> components, Font font) {
+        return components.stream().mapToInt(component -> component.getHeight(font)).sum() <= 0;
     }
 }

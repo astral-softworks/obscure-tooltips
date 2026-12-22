@@ -31,9 +31,9 @@ public final class TooltipManager implements ResourceManagerReloadListener {
     }
 
     private void loadResource(ResourceKind kind, Identifier path, Resource resource) {
-        try {
-            kind.spec.load(extractKey(kind, path), JsonParser.parseReader(resource.openAsReader()));
-        } catch (IOException exception) {
+        try (var reader = resource.openAsReader()) {
+            kind.spec.load(extractKey(kind, path), JsonParser.parseReader(reader));
+        } catch (IOException | com.google.gson.JsonParseException exception) {
             ObscureTooltips.LOGGER.error("Failed to load resource {}: {}", path, exception.getMessage());
         }
     }

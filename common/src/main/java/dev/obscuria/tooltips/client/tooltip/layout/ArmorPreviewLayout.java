@@ -7,9 +7,9 @@ import dev.obscuria.tooltips.client.component.SplitComponent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.decoration.ArmorStand;
-import net.minecraft.world.item.ArmorItem;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
@@ -47,9 +47,9 @@ public final class ArmorPreviewLayout extends AbstractHeaderLayout<ArmorPreviewL
 
         private @Nullable ArmorStand makeArmorStand(ItemStack stack) {
             if (Minecraft.getInstance().level == null) return null;
-            final var armorStand = new ArmorStand(EntityType.ARMOR_STAND, Minecraft.getInstance().level);
-            if (!(stack.getItem() instanceof ArmorItem armorItem)) return armorStand;
-            armorStand.setItemSlot(armorItem.getEquipmentSlot(), stack);
+            final var armorStand = new ArmorStand(EntityTypes.ARMOR_STAND, Minecraft.getInstance().level);
+            var equippable = stack.get(DataComponents.EQUIPPABLE);
+            if (equippable != null) armorStand.setItemSlot(equippable.slot(), stack);
             return armorStand;
         }
     }

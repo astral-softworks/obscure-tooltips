@@ -8,7 +8,7 @@ public record BlankComponent() implements ClientTooltipComponent {
     public static final BlankComponent INSTANCE = new BlankComponent();
 
     @Override
-    public int getHeight() {
+    public int getHeight(Font font) {
         return 0;
     }
 

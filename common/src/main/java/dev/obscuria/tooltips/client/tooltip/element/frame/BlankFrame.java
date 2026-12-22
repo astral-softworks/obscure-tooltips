@@ -1,7 +1,7 @@
 package dev.obscuria.tooltips.client.tooltip.element.frame;
 
 import com.mojang.serialization.MapCodec;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 public record BlankFrame() implements TooltipFrame {
 
@@ -14,5 +14,5 @@ public record BlankFrame() implements TooltipFrame {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int x, int y, int width, int height) {}
+    public void render(GuiGraphicsExtractor graphics, int x, int y, int width, int height) {}
 }

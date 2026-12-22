@@ -1,13 +1,10 @@
 package dev.obscuria.tooltips.client;
 
-import com.mojang.math.Axis;
 import dev.obscuria.tooltips.client.tooltip.particle.TooltipParticle;
-import lombok.RequiredArgsConstructor;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec2;
 
-@RequiredArgsConstructor
 public abstract class ParticleData {
 
     public final Object source;
@@ -15,23 +12,33 @@ public abstract class ParticleData {
     public final Vec2 origin;
     public final Vec2 destination;
 
+    protected ParticleData(Object source, float startTime, Vec2 origin, Vec2 destination) {
+        this.source = source;
+        this.startTime = startTime;
+        this.origin = origin;
+        this.destination = destination;
+    }
+
     public ParticleStatus status = ParticleStatus.ALIVE;
 
-    public void render(GuiGraphics graphics, TooltipState state, TooltipParticle particle, int x, int y) {
+    public void render(GuiGraphicsExtractor graphics, TooltipState state, TooltipParticle particle, int x, int y) {
 
+        if (state.timeInSeconds() - startTime >= 1f) {
+            status = ParticleStatus.EXPIRED;
+            return;
+        }
         final var progress = computeProgress(state);
         final var translation = computeTranslation(state, progress);
         final var scale = Math.max(0f,  computeScale(state, progress));
         final var rotation = computeRotation(state, progress);
 
-        graphics.pose().pushPose();
-        graphics.pose().translate(x + origin.x + translation.x, y + origin.y + translation.y, 0f);
-        graphics.pose().scale(scale, scale, scale);
-        graphics.pose().mulPose(Axis.ZP.rotation(rotation));
+        graphics.pose().pushMatrix();
+        graphics.pose().translate(x + origin.x + translation.x, y + origin.y + translation.y);
+        graphics.pose().scale(scale, scale);
+        graphics.pose().rotate(rotation);
         particle.render(graphics, state, this);
-        graphics.pose().popPose();
+        graphics.pose().popMatrix();
 
-        status = progress <= 1f ? ParticleStatus.ALIVE : ParticleStatus.EXPIRED;
     }
 
     public float computeProgress(TooltipState state) {

@@ -1,10 +1,13 @@
 {
   "pack": {
-    "description": "Classic tooltip styles\n\u00A76By Obscuria",
-    "pack_format": 15,
-    "supported_formats": {
-      "min_inclusive": 15, 
-      "max_inclusive": 999
-    }
+    "description": "Classic tooltip styles\n§6By Obscuria",
+    "min_format": [
+      97,
+      1
+    ],
+    "max_format": [
+      97,
+      1
+    ]
   }
 }

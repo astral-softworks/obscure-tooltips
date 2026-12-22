@@ -43,7 +43,7 @@ public record ItemOrTagFilter(
 
     @SuppressWarnings("deprecation")
     private static TagOrElementLocation packItem(Item item) {
-        return new TagOrElementLocation(item.builtInRegistryHolder().key().location(), false);
+        return new TagOrElementLocation(item.builtInRegistryHolder().key().identifier(), false);
     }
 
     private static ItemOrTagFilter unpack(List<TagOrElementLocation> packed) {
@@ -51,7 +51,7 @@ public record ItemOrTagFilter(
         final var items = Lists.<Item>newArrayList();
         for (var location : packed) {
             if (location.tag()) tags.add(TagKey.create(Registries.ITEM, location.id()));
-            else items.add(BuiltInRegistries.ITEM.get(location.id()));
+            else BuiltInRegistries.ITEM.get(location.id()).ifPresent(holder -> items.add(holder.value()));
         }
         return new ItemOrTagFilter(tags, items);
     }

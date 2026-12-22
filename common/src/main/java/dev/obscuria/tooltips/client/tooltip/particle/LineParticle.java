@@ -2,11 +2,11 @@ package dev.obscuria.tooltips.client.tooltip.particle;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import dev.obscuria.fragmentum.content.util.color.ARGB;
+import dev.obscuria.tooltips.client.color.ARGB;
 import dev.obscuria.tooltips.client.TooltipState;
 import dev.obscuria.tooltips.client.tooltip.element.Transform;
 import dev.obscuria.tooltips.client.ParticleData;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 public record LineParticle(
         ARGB centerColor,
@@ -22,13 +22,13 @@ public record LineParticle(
     }
 
     @Override
-    public void render(GuiGraphics graphics, TooltipState state, ParticleData data) {
-        graphics.pose().pushPose();
+    public void render(GuiGraphicsExtractor graphics, TooltipState state, ParticleData data) {
+        graphics.pose().pushMatrix();
         transform.apply(graphics);
-        graphics.pose().translate(0f, -0.5f, 0f);
+        graphics.pose().translate(0f, -0.5f);
         GraphicUtils.drawHLineOverlay(graphics, -8, 0, 8, edgeColor, centerColor);
         GraphicUtils.drawHLineOverlay(graphics, 0, 0, 8, centerColor, edgeColor);
-        graphics.pose().popPose();
+        graphics.pose().popMatrix();
     }
 
     static {

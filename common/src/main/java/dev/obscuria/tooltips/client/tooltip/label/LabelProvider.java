@@ -2,7 +2,7 @@ package dev.obscuria.tooltips.client.tooltip.label;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
-import dev.obscuria.fragmentum.content.registry.BootstrapContext;
+import dev.obscuria.tooltips.client.registry.BootstrapContext;
 import dev.obscuria.tooltips.client.registry.TooltipRegistries;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.world.item.ItemStack;

@@ -2,7 +2,7 @@ package dev.obscuria.tooltips.client.tooltip.element;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import dev.obscuria.fragmentum.content.util.color.ARGB;
+import dev.obscuria.tooltips.client.color.ARGB;
 
 public record QuadPalette(
         ARGB topLeft,

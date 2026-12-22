@@ -2,9 +2,9 @@ package dev.obscuria.tooltips.client.tooltip.element.panel;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
-import dev.obscuria.fragmentum.content.registry.BootstrapContext;
+import dev.obscuria.tooltips.client.registry.BootstrapContext;
 import dev.obscuria.tooltips.client.registry.TooltipRegistries;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 import java.util.function.Function;
 
@@ -15,7 +15,7 @@ public interface TooltipPanel {
 
     MapCodec<? extends TooltipPanel> codec();
 
-    void render(GuiGraphics graphics, int x, int y, int width, int height);
+    void render(GuiGraphicsExtractor graphics, int x, int y, int width, int height);
 
     static void bootstrap(BootstrapContext<MapCodec<? extends TooltipPanel>> context) {
 

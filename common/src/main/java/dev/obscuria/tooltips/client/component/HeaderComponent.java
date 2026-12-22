@@ -1,15 +1,12 @@
 package dev.obscuria.tooltips.client.component;
 
-import dev.obscuria.fragmentum.content.util.color.ARGB;
-import dev.obscuria.fragmentum.content.util.color.Colors;
+import dev.obscuria.tooltips.client.color.ARGB;
 import dev.obscuria.tooltips.client.TooltipState;
 import dev.obscuria.tooltips.client.tooltip.particle.GraphicUtils;
 import dev.obscuria.tooltips.config.ClientConfig;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.renderer.MultiBufferSource;
-import org.joml.Matrix4f;
 
 public record HeaderComponent(
         boolean drawDelimiter,
@@ -18,11 +15,11 @@ public record HeaderComponent(
         ClientTooltipComponent label
 ) implements ClientTooltipComponent {
 
-    private static final ARGB SEPARATOR_EDGE = Colors.argbOf(0x00ffffff);
-    private static final ARGB SEPARATOR_CENTER = Colors.argbOf(0x60ffffff);
+    private static final ARGB SEPARATOR_EDGE = new ARGB(0x00ffffff);
+    private static final ARGB SEPARATOR_CENTER = new ARGB(0x60ffffff);
 
     @Override
-    public int getHeight() {
+    public int getHeight(Font font) {
         return drawDelimiter ? 25 : 22;
     }
 
@@ -32,17 +29,17 @@ public record HeaderComponent(
     }
 
     @Override
-    public void renderText(Font font, int x, int y, Matrix4f matrix, MultiBufferSource.BufferSource source) {
+    public void extractText(GuiGraphicsExtractor graphics, Font font, int x, int y) {
         if (!ClientConfig.LABELS_ENABLED.get() || label instanceof BlankComponent) {
-            title.renderText(font, 22 + x, 1 + y + 5, matrix, source);
+            title.extractText(graphics, font, 22 + x, 1 + y + 5);
         } else {
-            title.renderText(font, 22 + x, 1 + y, matrix, source);
-            label.renderText(font, 22 + x, 1 + y + title.getHeight(), matrix, source);
+            title.extractText(graphics, font, 22 + x, 1 + y);
+            label.extractText(graphics, font, 22 + x, 1 + y + title.getHeight(font));
         }
     }
 
     @Override
-    public void renderImage(Font font, int x, int y, GuiGraphics graphics) {
+    public void extractImage(Font font, int x, int y, int width, int height, GuiGraphicsExtractor graphics) {
         state.style.slot().ifPresent(it -> it.render(graphics, x, y, 20, 20));
         state.style.effects().forEach(it -> it.renderIcon(state, graphics, x + 10, y + 10));
         state.style.icon().ifPresent(it -> it.render(state, graphics, x + 10, y + 10));

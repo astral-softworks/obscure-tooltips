@@ -1,7 +1,7 @@
 package dev.obscuria.tooltips.client.tooltip.element.panel;
 
 import com.mojang.serialization.MapCodec;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 public record BlankPanel() implements TooltipPanel {
 
@@ -14,5 +14,5 @@ public record BlankPanel() implements TooltipPanel {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int x, int y, int width, int height) {}
+    public void render(GuiGraphicsExtractor graphics, int x, int y, int width, int height) {}
 }

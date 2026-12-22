@@ -27,8 +27,9 @@ public record NbtFilter(
         if (stack.isEmpty()) return false;
         if (Minecraft.getInstance().level == null) return false;
         final var registryAccess = Minecraft.getInstance().level.registryAccess();
-        final var savedItem = (CompoundTag) stack.save(registryAccess);
-        final var components = savedItem.getCompound("components");
+        final var saved = ItemStack.CODEC.encodeStart(registryAccess.createSerializationContext(NbtOps.INSTANCE), stack).result().orElse(null);
+        if (!(saved instanceof CompoundTag savedItem)) return false;
+        final var components = savedItem.getCompoundOrEmpty("components");
         return matchExact
                 ? NbtUtils.compareNbt(nbt, components, true)
                 : isSubtagOf(nbt, components);
@@ -36,7 +37,7 @@ public record NbtFilter(
 
     private static DataResult<CompoundTag> tryParseNbt(String input) {
         try {
-            return DataResult.success(TagParser.parseTag(input));
+            return DataResult.success(TagParser.parseCompoundFully(input));
         } catch (CommandSyntaxException exception) {
             return DataResult.error(() -> "Invalid tag: " + exception.getMessage());
         }
@@ -48,7 +49,7 @@ public record NbtFilter(
         if (tag.getId() != parent.getId()) return false;
 
         if (tag instanceof CompoundTag compound1 && parent instanceof CompoundTag compound2) {
-            for (var key : compound1.getAllKeys()) {
+            for (var key : compound1.keySet()) {
                 final @Nullable var sub1 = compound1.get(key);
                 final @Nullable var sub2 = compound2.get(key);
                 if (!isSubtagOf(sub1, sub2)) return false;

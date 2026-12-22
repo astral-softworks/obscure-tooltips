@@ -5,7 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.obscuria.tooltips.client.tooltip.element.QuadPalette;
 import dev.obscuria.tooltips.client.tooltip.particle.GraphicUtils;
 import dev.obscuria.tooltips.config.ClientConfig;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 public record ColorRectPanel(
         QuadPalette background,
@@ -20,7 +20,7 @@ public record ColorRectPanel(
     }
 
     @Override
-    public void render(GuiGraphics graphics, int x, int y, int width, int height) {
+    public void render(GuiGraphicsExtractor graphics, int x, int y, int width, int height) {
         dropShadow(graphics, x - 3, y - 3, width + 6, height + 6);
         GraphicUtils.drawRect(graphics, x - 3, y - 3, width + 6, height + 6, background);
         GraphicUtils.drawFrame(graphics, x - 3, y - 3, width + 6, height + 6, border);
@@ -30,15 +30,15 @@ public record ColorRectPanel(
         GraphicUtils.drawVLine(graphics, x + width + 3, y - 3, height + 6, background.topRight(), background.bottomRight());
     }
 
-    private void dropShadow(GuiGraphics graphics, int x, int y, int width, int height) {
+    private void dropShadow(GuiGraphicsExtractor graphics, int x, int y, int width, int height) {
         if (!ClientConfig.SHADOWS_ENABLED.get()) return;
         final var color = (int) (Math.round(ClientConfig.SHADOW_OPACITY.get() * 255) << 24);
-        graphics.hLine(x + 2, x + width, y + height + 1, color);
-        graphics.hLine(x + 3, x + width + 1, y + height + 2, color);
-        graphics.vLine(x + width + 1, y + 1, y + height + 1, color);
-        graphics.vLine(x + width + 2, y + 2, y + height + 2, color);
-        graphics.hLine(x + width, x + width, y + height, color);
-        graphics.hLine(x + width + 1, x + width + 1, y + height + 1, color);
+        graphics.horizontalLine(x + 2, x + width, y + height + 1, color);
+        graphics.horizontalLine(x + 3, x + width + 1, y + height + 2, color);
+        graphics.verticalLine(x + width + 1, y + 1, y + height + 1, color);
+        graphics.verticalLine(x + width + 2, y + 2, y + height + 2, color);
+        graphics.horizontalLine(x + width, x + width, y + height, color);
+        graphics.horizontalLine(x + width + 1, x + width + 1, y + height + 1, color);
     }
 
     static {

@@ -3,7 +3,7 @@ package dev.obscuria.tooltips.client;
 import dev.obscuria.tooltips.config.ClientConfig;
 import dev.obscuria.tooltips.mixin.ClientTextTooltipAccessor;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTextTooltip;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.locale.Language;
@@ -27,15 +27,15 @@ public interface TooltipHelper {
         return max;
     }
 
-    static int heightOf(List<ClientTooltipComponent> components) {
+    static int heightOf(List<ClientTooltipComponent> components, Font font) {
         var sum = 0;
         for (var component : components) {
-            sum += component.getHeight();
+            sum += component.getHeight(font);
         }
         return sum;
     }
 
-    static List<ClientTooltipComponent> wrapLines(GuiGraphics graphics, List<ClientTooltipComponent> components, Font font) {
+    static List<ClientTooltipComponent> wrapLines(GuiGraphicsExtractor graphics, List<ClientTooltipComponent> components, Font font) {
         final var maxWidth = (int) (graphics.guiWidth() * 0.5);
         if (!shouldWrap(components, font, maxWidth)) return components;
         final var result = new ArrayList<ClientTooltipComponent>(components.size() * 2);

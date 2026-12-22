@@ -1,7 +1,7 @@
 package dev.obscuria.tooltips.config;
 
-import dev.obscuria.fragmentum.config.ConfigBuilder;
-import dev.obscuria.fragmentum.config.ConfigValue;
+import net.neoforged.neoforge.common.ModConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec.ConfigValue;
 import dev.obscuria.tooltips.ObscureTooltips;
 import net.minecraft.world.item.Item;
 
@@ -55,75 +55,75 @@ public final class ClientConfig {
 
     @SuppressWarnings("deprecation")
     private static String idOf(Item item) {
-        return item.builtInRegistryHolder().key().location().toString();
+        return item.builtInRegistryHolder().key().identifier().toString();
     }
 
-    public static void init() {}
+    public static final ModConfigSpec SPEC;
 
     static {
-        final var builder = new ConfigBuilder("obscuria/obscure_tooltips-client.toml");
+        final var builder = new ModConfigSpec.Builder();
 
         ENABLED = builder
                 .comment("Whether Obscure Tooltips should be active at all.")
-                .defineBoolean("enabled", true);
+                .define("enabled", true);
         LABELS_ENABLED = builder
                 .comment("Whether Obscure Tooltips should display the second line in the tooltip header.")
-                .defineBoolean("labelsEnabled", true);
+                .define("labelsEnabled", true);
         SHADOWS_ENABLED = builder
                 .comment("Whether Obscure Tooltips should display drop shadows.")
-                .defineBoolean("shadowsEnabled", true);
+                .define("shadowsEnabled", true);
         SHADOW_OPACITY = builder
                 .comment("The opacity of the drop shadows.")
-                .defineDouble("shadowOpacity", 0.3, 0.0, 1.0);
+                .defineInRange("shadowOpacity", 0.3, 0.0, 1.0);
         CONTENT_MARGIN = builder
                 .comment("The margin (in pixels) between the tooltip frame and its content.")
-                .defineInt("contentMargin", 3, 0, 16);
+                .defineInRange("contentMargin", 3, 0, 16);
         IGNORED_ITEMS = builder
                 .comment("List of item IDs that should be ignored by Obscure Tooltips.")
-                .defineList("ignoredItems", DEFAULT_IGNORED_ITEMS, () -> "minecraft:apple", String.class::isInstance);
+                .defineListAllowEmpty("ignoredItems", DEFAULT_IGNORED_ITEMS, () -> "minecraft:apple", String.class::isInstance);
 
         builder.push("AutoWrapping");
         AUTO_WRAPPING_ENABLED = builder
                 .comment("Whether Obscure Tooltips should wrap lines in tooltips.")
-                .defineBoolean("autoWrappingEnabled", true);
+                .define("autoWrappingEnabled", true);
         builder.pop();
 
         builder.push("Scrolling");
         SCROLL_ENABLED = builder
                 .comment("Whether long tooltips should become scrollable when they exceed the screen height.")
-                .defineBoolean("scrollEnabled", true);
+                .define("scrollEnabled", true);
         SCROLL_SPEED = builder
                 .comment("How fast the tooltip scrolls when using the mouse wheel.")
-                .defineInt("scrollSpeed", 5, 1, 64);
+                .defineInRange("scrollSpeed", 5, 1, 64);
         SCROLL_MARGIN = builder
                 .comment("Extra spacing (in pixels) above and below tooltip when scrolling is enabled.")
-                .defineInt("scrollMargin", 10, 0, 64);
+                .defineInRange("scrollMargin", 10, 0, 64);
         builder.pop();
 
         builder.push("ArmorPreview");
         ARMOR_PREVIEW_ENABLED = builder
                 .comment("Whether Obscure Tooltips should display 3D armor previews.")
-                .defineBoolean("armorPreviewEnabled", true);
+                .define("armorPreviewEnabled", true);
         ARMOR_PREVIEW_WHITELIST = builder
                 .comment("List of item IDs that should always display a 3D armor preview.")
-                .defineList("armorPreviewWhitelist", List.of(), () -> "minecraft:diamond_helmet", String.class::isInstance);
+                .defineListAllowEmpty("armorPreviewWhitelist", List.of(), () -> "minecraft:diamond_helmet", String.class::isInstance);
         ARMOR_PREVIEW_BLACKLIST = builder
                 .comment("List of item IDs that should never display a 3D armor preview.")
-                .defineList("armorPreviewBlacklist", List.of(), () -> "minecraft:diamond_helmet", String.class::isInstance);
+                .defineListAllowEmpty("armorPreviewBlacklist", List.of(), () -> "minecraft:diamond_helmet", String.class::isInstance);
         builder.pop();
 
         builder.push("ToolPreview");
         TOOL_PREVIEW_ENABLED = builder
                 .comment("Whether Obscure Tooltips should display 3D tool/weapon previews.")
-                .defineBoolean("toolPreviewEnabled", false);
+                .define("toolPreviewEnabled", false);
         TOOL_PREVIEW_WHITELIST = builder
                 .comment("List of item IDs that should always display a 3D tool/weapon preview.")
-                .defineList("toolPreviewWhitelist", DEFAULT_TOOL_PREVIEW_WHITELIST, () -> "minecraft:trident", String.class::isInstance);
+                .defineListAllowEmpty("toolPreviewWhitelist", DEFAULT_TOOL_PREVIEW_WHITELIST, () -> "minecraft:trident", String.class::isInstance);
         TOOL_PREVIEW_BLACKLIST = builder
                 .comment("List of item IDs that should never display a 3D tool/weapon preview.")
-                .defineList("toolPreviewBlacklist", List.of(), () -> "minecraft:trident", String.class::isInstance);
+                .defineListAllowEmpty("toolPreviewBlacklist", List.of(), () -> "minecraft:trident", String.class::isInstance);
         builder.pop();
 
-        builder.buildClient(ObscureTooltips.MODID);
+        SPEC = builder.build();
     }
 }

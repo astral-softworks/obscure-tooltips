@@ -1,0 +1,27 @@
+license="Obscuria-Limited"
+issueTrackerURL="https://github.com/ObscuriaLithium/obscure-tooltips/issues"
+
+[[mods]]
+modId="obscure_tooltips"
+version="${mod_version}"
+displayName="Obscure Tooltips"
+authors="Obscuria"
+description="Stylized tooltips with animated effects."
+logoFile="obscure_tooltips.png"
+
+[[mixins]]
+config="obscure_tooltips.mixins.json"
+
+[[dependencies.obscure_tooltips]]
+modId="minecraft"
+type="required"
+versionRange="[${minecraft_version}]"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.obscure_tooltips]]
+modId="neoforge"
+type="required"
+versionRange="[${neo_version},)"
+ordering="NONE"
+side="CLIENT"

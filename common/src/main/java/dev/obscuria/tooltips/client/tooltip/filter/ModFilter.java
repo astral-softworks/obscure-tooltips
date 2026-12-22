@@ -19,7 +19,7 @@ public record ModFilter(List<String> mods) implements ItemFilter {
     @Override
     @SuppressWarnings("deprecation")
     public boolean test(ItemStack stack) {
-        return mods.contains(stack.getItem().builtInRegistryHolder().key().location().getNamespace());
+        return mods.contains(stack.getItem().builtInRegistryHolder().key().identifier().getNamespace());
     }
 
     static {

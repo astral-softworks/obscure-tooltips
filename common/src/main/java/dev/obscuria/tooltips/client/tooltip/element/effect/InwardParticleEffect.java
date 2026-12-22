@@ -2,11 +2,11 @@ package dev.obscuria.tooltips.client.tooltip.element.effect;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import dev.obscuria.fragmentum.content.util.easing.Easing;
+import dev.obscuria.tooltips.client.Easing;
 import dev.obscuria.tooltips.client.TooltipState;
 import dev.obscuria.tooltips.client.tooltip.particle.TooltipParticle;
 import dev.obscuria.tooltips.client.ParticleData;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.phys.Vec2;
 import org.apache.commons.lang3.RandomUtils;
 
@@ -27,7 +27,7 @@ public record InwardParticleEffect(TooltipParticle particle) implements TooltipE
     }
 
     @Override
-    public void renderBack(TooltipState state, GuiGraphics graphics, int x, int y, int width, int height) {
+    public void renderBack(TooltipState state, GuiGraphicsExtractor graphics, int x, int y, int width, int height) {
 
         var lastParticleTime = 0f;
         for (var particle : state.particles) {

@@ -1,39 +1,39 @@
 package dev.obscuria.tooltips.client.component;
 
-import com.mojang.math.Axis;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.entity.state.ItemEntityRenderState;
+import net.minecraft.world.entity.item.ItemEntity;
+import org.jetbrains.annotations.Nullable;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.world.item.ItemStack;
 
-public record ToolPreviewComponent(ItemStack stack) implements ClientTooltipComponent {
+public record ToolPreviewComponent(ItemStack stack, @Nullable ItemEntity entity) implements ClientTooltipComponent {
+    @Override public int getHeight(Font font) { return 64; }
+    @Override public int getWidth(Font font) { return 40; }
 
     @Override
-    public int getHeight() {
-        return 64;
-    }
-
-    @Override
-    public int getWidth(Font font) {
-        return 40;
-    }
-
-    @Override
-    @SuppressWarnings("deprecation")
-    public void renderImage(Font font, int x, int y, GuiGraphics graphics) {
-
-        graphics.drawManaged(() -> {
-            graphics.pose().pushPose();
-            graphics.pose().translate(x + 18, y + 30, 500f);
-            graphics.pose().scale(2.75f, 2.75f, 2.75f);
-            graphics.pose().mulPose(Axis.XP.rotationDegrees(-30));
-            graphics.pose().mulPose(Axis.YP.rotationDegrees((float) (System.currentTimeMillis() / 1000.0 % 360.0) * -20f));
-            graphics.pose().mulPose(Axis.ZP.rotationDegrees(-45));
-            graphics.pose().pushPose();
-            graphics.pose().translate(-8, -8, -150);
-            graphics.renderItem(stack, 0, 0);
-            graphics.pose().popPose();
-            graphics.pose().popPose();
-        });
+    public void extractImage(Font font, int x, int y, int width, int height, GuiGraphicsExtractor graphics) {
+        if (entity != null) {
+            var state = Minecraft.getInstance().getEntityRenderDispatcher().extractEntity(entity, 1f);
+            if (state instanceof ItemEntityRenderState item) {
+                item.ageInTicks = (System.currentTimeMillis() % 60000L) / 50f;
+                item.bobOffset = 0f;
+                item.shouldBob = false;
+                item.lightCoords = 15728880;
+                var orientation = new Quaternionf().rotateZ((float) Math.PI).rotateX((float) Math.toRadians(-30));
+                graphics.entity(item, 50f, new Vector3f(0f, 0.3f, 0f), orientation, null, x, y, x + 40, y + 64);
+                return;
+            }
+        }
+        graphics.pose().pushMatrix();
+        graphics.pose().translate(x + 20, y + 32);
+        graphics.pose().rotate((float) Math.toRadians(-20));
+        graphics.pose().scale(2.5f, 2.5f);
+        graphics.item(stack, -8, -8);
+        graphics.pose().popMatrix();
     }
 }

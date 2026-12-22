@@ -2,10 +2,8 @@ package dev.obscuria.tooltips.client.component;
 
 import dev.obscuria.tooltips.client.TooltipHelper;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.renderer.MultiBufferSource;
-import org.joml.Matrix4f;
 
 import java.util.List;
 
@@ -15,8 +13,8 @@ public record SplitComponent(
 ) implements ClientTooltipComponent {
 
     @Override
-    public int getHeight() {
-        return Math.max(left.getHeight(), TooltipHelper.heightOf(right));
+    public int getHeight(Font font) {
+        return Math.max(left.getHeight(font), TooltipHelper.heightOf(right, font));
     }
 
     @Override
@@ -25,28 +23,28 @@ public record SplitComponent(
     }
 
     @Override
-    public void renderImage(Font font, int x, int y, GuiGraphics graphics) {
+    public void extractImage(Font font, int x, int y, int width, int height, GuiGraphicsExtractor graphics) {
 
         var componentX = x + left.getWidth(font) + 3;
         var componentY = y;
         for (var component : right) {
-            component.renderImage(font, componentX, componentY, graphics);
-            componentY += component.getHeight();
+            component.extractImage(font, componentX, componentY, component.getWidth(font), component.getHeight(font), graphics);
+            componentY += component.getHeight(font);
         }
 
-        left.renderImage(font, x, y, graphics);
+        left.extractImage(font, x, y, left.getWidth(font), left.getHeight(font), graphics);
     }
 
     @Override
-    public void renderText(Font font, int x, int y, Matrix4f matrix, MultiBufferSource.BufferSource bufferSource) {
+    public void extractText(GuiGraphicsExtractor graphics, Font font, int x, int y) {
 
         var componentX = x + left.getWidth(font) + 3;
         var componentY = y;
         for (var component : right) {
-            component.renderText(font, componentX, componentY, matrix, bufferSource);
-            componentY += component.getHeight();
+            component.extractText(graphics, font, componentX, componentY);
+            componentY += component.getHeight(font);
         }
 
-        left.renderText(font, x, y, matrix, bufferSource);
+        left.extractText(graphics, font, x, y);
     }
 }

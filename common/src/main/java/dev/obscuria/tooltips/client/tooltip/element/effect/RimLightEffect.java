@@ -5,8 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.obscuria.tooltips.client.TooltipState;
 import dev.obscuria.tooltips.client.tooltip.element.QuadPalette;
 import dev.obscuria.tooltips.client.tooltip.particle.GraphicUtils;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 import java.util.List;
 
@@ -28,37 +27,37 @@ public record RimLightEffect(
     }
 
     @Override
-    public void renderBack(TooltipState state, GuiGraphics graphics, int x, int y, int width, int height) {
+    public void renderBack(TooltipState state, GuiGraphicsExtractor graphics, int x, int y, int width, int height) {
 
         final var pX = x - 3f;
         final var pY = y - 3f;
         final var pWidth = width + 6f;
         final var pHeight = height + 6f;
 
-        final var matrix = graphics.pose().last().pose();
-        final var buffer = graphics.bufferSource().getBuffer(RenderType.guiOverlay());
+        final var mesh = new GraphicUtils.Mesh(graphics);
         final var scale = 0.8f + 0.4f * (float) Math.cos(state.timeInSeconds());
         final var offset = Math.min(pWidth, pHeight) * 0.25f * scale;
 
-        GraphicUtils.color(buffer.addVertex(matrix, pX, pY, 0f), outerPalette.topLeft());
-        GraphicUtils.color(buffer.addVertex(matrix, pX + offset, pY + offset, 0f), innerPalette.topLeft());
-        GraphicUtils.color(buffer.addVertex(matrix, pX + pWidth - offset, pY + offset, 0f), innerPalette.topRight());
-        GraphicUtils.color(buffer.addVertex(matrix, pX + pWidth, pY, 0f), outerPalette.topRight());
+        mesh.vertex(pX, pY, outerPalette.topLeft());
+        mesh.vertex(pX + offset, pY + offset, innerPalette.topLeft());
+        mesh.vertex(pX + pWidth - offset, pY + offset, innerPalette.topRight());
+        mesh.vertex(pX + pWidth, pY, outerPalette.topRight());
 
-        GraphicUtils.color(buffer.addVertex(matrix, pX + offset, pY + pHeight - offset, 0f), innerPalette.bottomLeft());
-        GraphicUtils.color(buffer.addVertex(matrix, pX, pY + pHeight, 0f), outerPalette.bottomLeft());
-        GraphicUtils.color(buffer.addVertex(matrix, pX + pWidth, pY + pHeight, 0f), outerPalette.bottomRight());
-        GraphicUtils.color(buffer.addVertex(matrix, pX + pWidth - offset, pY + pHeight - offset, 0f), innerPalette.bottomRight());
+        mesh.vertex(pX + offset, pY + pHeight - offset, innerPalette.bottomLeft());
+        mesh.vertex(pX, pY + pHeight, outerPalette.bottomLeft());
+        mesh.vertex(pX + pWidth, pY + pHeight, outerPalette.bottomRight());
+        mesh.vertex(pX + pWidth - offset, pY + pHeight - offset, innerPalette.bottomRight());
 
-        GraphicUtils.color(buffer.addVertex(matrix, pX, pY, 0f), outerPalette.topLeft());
-        GraphicUtils.color(buffer.addVertex(matrix, pX, pY + pHeight, 0f), outerPalette.bottomLeft());
-        GraphicUtils.color(buffer.addVertex(matrix, pX + offset, pY + pHeight - offset, 0f), innerPalette.bottomLeft());
-        GraphicUtils.color(buffer.addVertex(matrix, pX + offset, pY + offset, 0f), innerPalette.topLeft());
+        mesh.vertex(pX, pY, outerPalette.topLeft());
+        mesh.vertex(pX, pY + pHeight, outerPalette.bottomLeft());
+        mesh.vertex(pX + offset, pY + pHeight - offset, innerPalette.bottomLeft());
+        mesh.vertex(pX + offset, pY + offset, innerPalette.topLeft());
 
-        GraphicUtils.color(buffer.addVertex(matrix, pX + pWidth - offset, pY + offset, 0f), innerPalette.topRight());
-        GraphicUtils.color(buffer.addVertex(matrix, pX + pWidth - offset, pY + pHeight - offset, 0f), innerPalette.bottomRight());
-        GraphicUtils.color(buffer.addVertex(matrix, pX + pWidth, pY + pHeight, 0f), outerPalette.bottomRight());
-        GraphicUtils.color(buffer.addVertex(matrix, pX + pWidth, pY, 0f), outerPalette.topRight());
+        mesh.vertex(pX + pWidth - offset, pY + offset, innerPalette.topRight());
+        mesh.vertex(pX + pWidth - offset, pY + pHeight - offset, innerPalette.bottomRight());
+        mesh.vertex(pX + pWidth, pY + pHeight, outerPalette.bottomRight());
+        mesh.vertex(pX + pWidth, pY, outerPalette.topRight());
+        mesh.submit();
     }
 
     static {

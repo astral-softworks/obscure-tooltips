@@ -1,16 +1,12 @@
 package dev.obscuria.tooltips.client.tooltip.element.effect;
 
-import com.mojang.blaze3d.platform.GlStateManager;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.math.Axis;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import dev.obscuria.fragmentum.content.util.color.ARGB;
-import dev.obscuria.fragmentum.content.util.easing.Easing;
+import dev.obscuria.tooltips.client.color.ARGB;
+import dev.obscuria.tooltips.client.Easing;
 import dev.obscuria.tooltips.ObscureTooltips;
 import dev.obscuria.tooltips.client.TooltipState;
-import dev.obscuria.tooltips.client.tooltip.particle.GraphicUtils;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
@@ -35,36 +31,24 @@ public record RayGlowEffect(
     }
 
     @Override
-    public void renderIcon(TooltipState state, GuiGraphics graphics, int x, int y) {
+    public void renderIcon(TooltipState state, GuiGraphicsExtractor graphics, int x, int y) {
         final var time = state.timeInSeconds();
         final var base = Mth.clamp(Easing.EASE_OUT_CUBIC.compute(time / 0.5f), 0f, 1f);
         final var scale = base + 0.75f * Math.max(0f, Easing.EASE_IN_CUBIC.mergeOut(Easing.EASE_OUT_CUBIC, 0.35f).compute(time));
 
-        RenderSystem.enableBlend();
-        RenderSystem.blendFunc(GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ONE);
-
-        GraphicUtils.setShaderColor(primaryColor);
-        renderSegment(graphics, x, y, 1f * scale, 0.5f, time);
-
-        GraphicUtils.setShaderColor(primaryColor.lerp(secondaryColor, 0.5f));
-        renderSegment(graphics, x, y, 0.75f * scale, -0.33f, time);
-
-        GraphicUtils.setShaderColor(secondaryColor);
-        renderSegment(graphics, x, y, 0.5f * scale, 0.25f, time);
-
-        GraphicUtils.resetShaderColor();
-        RenderSystem.defaultBlendFunc();
-        RenderSystem.disableBlend();
+        renderSegment(graphics, x, y, scale, 0.5f, time, primaryColor);
+        renderSegment(graphics, x, y, 0.75f * scale, -0.33f, time, primaryColor.lerp(secondaryColor, 0.5f));
+        renderSegment(graphics, x, y, 0.5f * scale, 0.25f, time, secondaryColor);
     }
 
-    private void renderSegment(GuiGraphics graphics, int x, int y, float scale, float rotDelta, float timer) {
+    private void renderSegment(GuiGraphicsExtractor graphics, int x, int y, float scale, float rotDelta, float timer, ARGB color) {
 
-        graphics.pose().pushPose();
-        graphics.pose().translate((float) x, (float) y, 0f);
-        graphics.pose().scale(scale, scale, scale);
-        graphics.pose().mulPose(Axis.ZP.rotation(rotDelta * 3f + rotDelta * timer));
-        graphics.blit(TEXTURE, -32, -32, 0f, 0f, 64, 64, 64, 64);
-        graphics.pose().popPose();
+        graphics.pose().pushMatrix();
+        graphics.pose().translate(x, y);
+        graphics.pose().scale(scale, scale);
+        graphics.pose().rotate(rotDelta * 3f + rotDelta * timer);
+        graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, TEXTURE, -32, -32, 0f, 0f, 64, 64, 64, 64, color.value());
+        graphics.pose().popMatrix();
     }
 
     static {

@@ -1,9 +1,8 @@
 package dev.obscuria.tooltips.client.tooltip.element;
 
-import com.mojang.math.Axis;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.phys.Vec3;
 
 public record Transform(
@@ -14,11 +13,11 @@ public record Transform(
     public static final Transform DEFAULT = new Transform(Vec3.ZERO, 1f, 0f);
     public static final Codec<Transform> CODEC;
 
-    public void apply(GuiGraphics graphics)
+    public void apply(GuiGraphicsExtractor graphics)
     {
-        graphics.pose().translate(-offset.x, -offset.y, -offset.z);
-        graphics.pose().scale(scale, scale, scale);
-        graphics.pose().mulPose(Axis.ZP.rotationDegrees(rotation));
+        graphics.pose().translate((float) -offset.x, (float) -offset.y);
+        graphics.pose().scale(scale, scale);
+        graphics.pose().rotate((float) Math.toRadians(rotation));
     }
 
     static {

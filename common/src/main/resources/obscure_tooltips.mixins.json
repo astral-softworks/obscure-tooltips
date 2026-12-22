@@ -2,18 +2,10 @@
   "required": true,
   "minVersion": "0.8",
   "package": "dev.obscuria.tooltips.mixin",
-  "refmap": "${mod_id}.refmap.json",
-  "compatibilityLevel": "JAVA_21",
-  "mixins": [],
+  "compatibilityLevel": "JAVA_25",
   "client": [
     "ClientTextTooltipAccessor",
-    "MixinGuiGraphics",
-    "MixinItemStack",
     "MixinMouseHandler"
   ],
-  "server": [],
-  "injectors": {
-    "defaultRequire": 1
-  }
+  "injectors": { "defaultRequire": 1 }
 }
-

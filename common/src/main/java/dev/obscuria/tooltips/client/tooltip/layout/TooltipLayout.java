@@ -2,7 +2,7 @@ package dev.obscuria.tooltips.client.tooltip.layout;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
-import dev.obscuria.fragmentum.content.registry.BootstrapContext;
+import dev.obscuria.tooltips.client.registry.BootstrapContext;
 import dev.obscuria.tooltips.client.registry.TooltipRegistries;
 import dev.obscuria.tooltips.client.TooltipState;
 import dev.obscuria.tooltips.client.tooltip.element.panel.TooltipPanel;
