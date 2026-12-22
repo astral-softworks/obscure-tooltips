@@ -11,7 +11,7 @@ import dev.obscuria.tooltips.ObscureTooltips;
 import dev.obscuria.tooltips.client.TooltipState;
 import dev.obscuria.tooltips.client.tooltip.particle.GraphicUtils;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
 import java.util.List;
@@ -21,7 +21,7 @@ public record RayGlowEffect(
         ARGB secondaryColor
 ) implements TooltipEffect {
 
-    public static final ResourceLocation TEXTURE;
+    public static final Identifier TEXTURE;
     public static final MapCodec<RayGlowEffect> CODEC;
 
     @Override

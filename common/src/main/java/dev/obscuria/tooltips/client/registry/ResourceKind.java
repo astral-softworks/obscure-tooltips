@@ -12,7 +12,7 @@ import dev.obscuria.tooltips.client.tooltip.element.frame.TooltipFrame;
 import dev.obscuria.tooltips.client.tooltip.element.icon.TooltipIcon;
 import dev.obscuria.tooltips.client.tooltip.element.panel.TooltipPanel;
 import dev.obscuria.tooltips.client.tooltip.element.slot.TooltipSlot;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public enum ResourceKind {
 
@@ -45,7 +45,7 @@ public enum ResourceKind {
             registry.onReloadStart();
         }
 
-        public void load(ResourceLocation key, JsonElement element) {
+        public void load(Identifier key, JsonElement element) {
             final var result = codec.decode(JsonOps.INSTANCE, element);
             result.result().ifPresent(it -> registry.register(key, it.getFirst()));
             result.error().ifPresent(it -> ObscureTooltips.LOGGER.error("Failed to register {} with key {}: {}", name, key, it.message()));

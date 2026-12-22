@@ -10,7 +10,7 @@ import dev.obscuria.tooltips.client.TooltipState;
 import dev.obscuria.tooltips.client.tooltip.particle.GraphicUtils;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.joml.Matrix4f;
 import org.joml.Vector2f;
 
@@ -25,7 +25,7 @@ public record ShimmerEffect(
         float speed
 ) implements TooltipEffect {
 
-    public static final ResourceLocation TEXTURE;
+    public static final Identifier TEXTURE;
     public static final MapCodec<ShimmerEffect> CODEC;
 
     @Override

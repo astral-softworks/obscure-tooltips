@@ -6,10 +6,10 @@ import dev.obscuria.tooltips.client.TooltipState;
 import dev.obscuria.tooltips.client.tooltip.element.Transform;
 import dev.obscuria.tooltips.client.ParticleData;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public record TextureParticle(
-        ResourceLocation texture,
+        Identifier texture,
         Transform transform
 ) implements TooltipParticle {
 
@@ -30,7 +30,7 @@ public record TextureParticle(
 
     static {
         CODEC = RecordCodecBuilder.mapCodec(codec -> codec.group(
-                ResourceLocation.CODEC.fieldOf("texture").forGetter(TextureParticle::texture),
+                Identifier.CODEC.fieldOf("texture").forGetter(TextureParticle::texture),
                 Transform.CODEC.optionalFieldOf("transform", Transform.DEFAULT).forGetter(TextureParticle::transform)
         ).apply(codec, TextureParticle::new));
     }

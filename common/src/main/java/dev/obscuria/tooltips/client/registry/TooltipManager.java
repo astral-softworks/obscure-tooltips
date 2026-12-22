@@ -2,7 +2,7 @@ package dev.obscuria.tooltips.client.registry;
 
 import com.google.gson.JsonParser;
 import dev.obscuria.tooltips.ObscureTooltips;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
@@ -26,11 +26,11 @@ public final class TooltipManager implements ResourceManagerReloadListener {
         }
     }
 
-    private boolean isValidResource(ResourceLocation path) {
+    private boolean isValidResource(Identifier path) {
         return path.toString().endsWith(".json");
     }
 
-    private void loadResource(ResourceKind kind, ResourceLocation path, Resource resource) {
+    private void loadResource(ResourceKind kind, Identifier path, Resource resource) {
         try {
             kind.spec.load(extractKey(kind, path), JsonParser.parseReader(resource.openAsReader()));
         } catch (IOException exception) {
@@ -38,7 +38,7 @@ public final class TooltipManager implements ResourceManagerReloadListener {
         }
     }
 
-    private ResourceLocation extractKey(ResourceKind kind, ResourceLocation path) {
+    private Identifier extractKey(ResourceKind kind, Identifier path) {
         return path.withPath(it -> {
             var result = StringUtils.removeStart(it, kind.spec.resourceDir() + "/");
             result = StringUtils.removeEnd(result, ".json");

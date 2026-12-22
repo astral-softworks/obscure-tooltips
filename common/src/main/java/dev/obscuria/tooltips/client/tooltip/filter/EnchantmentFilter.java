@@ -4,7 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
@@ -15,7 +15,7 @@ import java.util.Optional;
 public record EnchantmentFilter(
         Optional<Boolean> anyEnchantment,
         Optional<Boolean> anyCurse,
-        Optional<List<ResourceLocation>> enchantments
+        Optional<List<Identifier>> enchantments
 ) implements ItemFilter {
 
     public static final MapCodec<EnchantmentFilter> CODEC;
@@ -39,7 +39,7 @@ public record EnchantmentFilter(
                 .keySet().stream().anyMatch(it -> it.is(EnchantmentTags.CURSE));
     }
 
-    private boolean containsAll(ItemStack stack, List<ResourceLocation> enchantmentIds) {
+    private boolean containsAll(ItemStack stack, List<Identifier> enchantmentIds) {
         final var enchantments = stack.getComponents().getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
         return enchantmentIds.stream().allMatch(id -> enchantments.keySet().stream().anyMatch(it -> it.is(id)));
     }
@@ -48,7 +48,7 @@ public record EnchantmentFilter(
         CODEC = RecordCodecBuilder.mapCodec(codec -> codec.group(
                 Codec.BOOL.optionalFieldOf("any_enchantment").forGetter(EnchantmentFilter::anyEnchantment),
                 Codec.BOOL.optionalFieldOf("any_curse").forGetter(EnchantmentFilter::anyCurse),
-                ResourceLocation.CODEC.listOf().optionalFieldOf("enchantments").forGetter(EnchantmentFilter::enchantments)
+                Identifier.CODEC.listOf().optionalFieldOf("enchantments").forGetter(EnchantmentFilter::enchantments)
         ).apply(codec, EnchantmentFilter::new));
     }
 }

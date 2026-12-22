@@ -3,9 +3,9 @@ package dev.obscuria.tooltips.client.tooltip.element.frame;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
-public record NineSlicedFrame(ResourceLocation textureSheet) implements TooltipFrame {
+public record NineSlicedFrame(Identifier textureSheet) implements TooltipFrame {
 
     public static final MapCodec<NineSlicedFrame> CODEC;
 
@@ -27,7 +27,7 @@ public record NineSlicedFrame(ResourceLocation textureSheet) implements TooltipF
 
     static {
         CODEC = RecordCodecBuilder.mapCodec(codec -> codec.group(
-                ResourceLocation.CODEC.fieldOf("texture_sheet").forGetter(NineSlicedFrame::textureSheet)
+                Identifier.CODEC.fieldOf("texture_sheet").forGetter(NineSlicedFrame::textureSheet)
         ).apply(codec, NineSlicedFrame::new));
     }
 }

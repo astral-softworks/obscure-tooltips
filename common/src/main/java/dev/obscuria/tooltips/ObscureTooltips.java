@@ -6,7 +6,7 @@ import dev.obscuria.tooltips.client.component.StackBuffer;
 import dev.obscuria.tooltips.client.registry.TooltipRegistries;
 import dev.obscuria.tooltips.config.ClientConfig;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.repository.PackSource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -17,8 +17,8 @@ public interface ObscureTooltips {
     String DISPLAY_NAME = "Obscure Tooltips";
     Logger LOGGER = LoggerFactory.getLogger(DISPLAY_NAME);
 
-    static ResourceLocation key(String name) {
-        return ResourceLocation.fromNamespaceAndPath(MODID, name);
+    static Identifier key(String name) {
+        return Identifier.fromNamespaceAndPath(MODID, name);
     }
 
     static void init() {
