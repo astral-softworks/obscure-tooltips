@@ -1,0 +1,21 @@
+name: NeoForge 26.3 build
+
+on:
+  push:
+    branches: [port/neoforge-26.3]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Build
+        run: bash ./gradlew build --no-daemon
