@@ -6,8 +6,10 @@ import com.mojang.serialization.DataResult;
 public record ARGB(int value) {
     public static final Codec<ARGB> CODEC = Codec.STRING.comapFlatMap(text -> {
         try {
-            if (!text.matches("#[0-9a-fA-F]{8}")) return DataResult.error(() -> "Expected #AARRGGBB");
-            return DataResult.success(new ARGB((int) Long.parseLong(text.substring(1), 16)));
+            String hex = text.startsWith("#") ? text.substring(1) : text;
+            if (!hex.matches("[0-9a-fA-F]{6}|[0-9a-fA-F]{8}")) return DataResult.error(() -> "Expected RGB or ARGB hex color");
+            if (hex.length() == 6) hex = "FF" + hex;
+            return DataResult.success(new ARGB((int) Long.parseLong(hex, 16)));
         } catch (NumberFormatException e) {
             return DataResult.error(() -> "Invalid color: " + text);
         }

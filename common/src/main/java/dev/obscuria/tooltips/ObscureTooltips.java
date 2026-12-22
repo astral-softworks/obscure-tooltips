@@ -1,6 +1,7 @@
 package dev.obscuria.tooltips;
 
 import dev.obscuria.tooltips.client.TooltipRenderer;
+import dev.obscuria.tooltips.client.tooltip.element.effect.RayGlowEffect;
 import dev.obscuria.tooltips.client.registry.TooltipRegistries;
 import dev.obscuria.tooltips.client.registry.TooltipManager;
 import dev.obscuria.tooltips.config.ClientConfig;
@@ -36,6 +37,7 @@ public final class ObscureTooltips {
         TooltipRegistries.init();
         modBus.addListener(this::reload);
         modBus.addListener(this::packs);
+        modBus.addListener(RayGlowEffect::registerPipeline);
         NeoForge.EVENT_BUS.addListener(this::tooltip);
     }
 

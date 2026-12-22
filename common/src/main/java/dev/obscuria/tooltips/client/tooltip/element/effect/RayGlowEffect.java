@@ -1,6 +1,12 @@
 package dev.obscuria.tooltips.client.tooltip.element.effect;
 
 import com.mojang.serialization.MapCodec;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.BlendFunction;
+import com.mojang.renderpearl.api.pipeline.BlendFactor;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.obscuria.tooltips.client.color.ARGB;
 import dev.obscuria.tooltips.client.Easing;
@@ -18,6 +24,15 @@ public record RayGlowEffect(
 ) implements TooltipEffect {
 
     public static final Identifier TEXTURE;
+    private static RenderPipeline pipeline;
+
+    public static void registerPipeline(RegisterRenderPipelinesEvent event) {
+        pipeline = RenderPipelines.GUI_TEXTURED.toBuilder()
+                .withLocation(ObscureTooltips.key("gui/ray_glow"))
+                .withColorTargetState(new ColorTargetState(new BlendFunction(BlendFactor.ONE, BlendFactor.ONE)))
+                .build();
+        event.registerPipeline(pipeline);
+    }
     public static final MapCodec<RayGlowEffect> CODEC;
 
     @Override
@@ -47,7 +62,7 @@ public record RayGlowEffect(
         graphics.pose().translate(x, y);
         graphics.pose().scale(scale, scale);
         graphics.pose().rotate(rotDelta * 3f + rotDelta * timer);
-        graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, TEXTURE, -32, -32, 0f, 0f, 64, 64, 64, 64, color.value());
+        graphics.blit(pipeline == null ? RenderPipelines.GUI_TEXTURED : pipeline, TEXTURE, -32, -32, 0f, 0f, 64, 64, 64, 64, color.value());
         graphics.pose().popMatrix();
     }
 
