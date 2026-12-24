@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "obscure_tooltips",
+  "version": "${mod_version}",
+  "name": "Obscure Tooltips",
+  "description": "Stylized tooltips with animated effects.",
+  "authors": ["Obscuria"],
+  "contact": {
+    "sources": "https://github.com/ObscuriaLithium/obscure-tooltips",
+    "issues": "https://github.com/ObscuriaLithium/obscure-tooltips/issues"
+  },
+  "license": "Obscuria-Limited",
+  "icon": "obscure_tooltips.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.obscuria.tooltips.fabric.FabricObscureTooltips"]
+  },
+  "mixins": ["obscure_tooltips.mixins.json", "obscure_tooltips.fabric.mixins.json"],
+  "accessWidener": "obscure_tooltips.classtweaker",
+  "depends": {
+    "fabricloader": ">=0.19.4",
+    "minecraft": "~${minecraft_version}-",
+    "fabric-api": "*",
+    "java": ">=25"
+  }
+}

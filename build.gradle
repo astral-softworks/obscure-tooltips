@@ -12,12 +12,13 @@ repositories { mavenCentral() }
 dependencies { compileOnly 'org.jetbrains:annotations:26.0.2' }
 
 sourceSets.main {
-    java.srcDirs = ['common/src/main/java']
+    java.srcDirs = ['common/src/main/java', 'neoforge26/src/main/java']
     resources.srcDirs = ['common/src/main/resources', 'neoforge26/src/main/resources']
 }
 
 neoForge {
     version = neo_version
+    accessTransformers.from('neoforge26/src/main/resources/META-INF/accesstransformer.cfg')
     runs {
         client { client() }
     }
