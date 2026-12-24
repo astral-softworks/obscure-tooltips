@@ -46,7 +46,7 @@ public final class ObscureTooltips {
     }
 
     private void packs(AddPackFindersEvent event) {
-        event.addPackFinders(key("packs/vibrant_tooltips"), PackType.CLIENT_RESOURCES, Component.literal("Vibrant Tooltips"), PackSource.BUILT_IN, false, Pack.Position.TOP);
+        event.addPackFinders(key("packs/vibrant_tooltips"), PackType.CLIENT_RESOURCES, Component.literal("Vibrant Tooltips"), PackSource.BUILT_IN, true, Pack.Position.TOP);
     }
 
     private void tooltip(RenderTooltipEvent.Pre event) {
