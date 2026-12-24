@@ -100,6 +100,7 @@ public final class TooltipRenderer {
         final var pos = lastPos;
 
         graphics.pose().pushMatrix();
+        if (animated) TooltipAnimation.beginFade();
         graphics.nextStratum();
         graphics.pose().translate(0f, TooltipScroll.getScroll());
         graphics.pose().translate(pos.x() + width / 2f, pos.y() + height / 2f);
@@ -125,6 +126,8 @@ public final class TooltipRenderer {
 
         if (clipped) graphics.disableScissor();
         graphics.pose().popMatrix();
+        TooltipAnimation.endFade();
+        graphics.nextStratum();
         state.removeExpiredParticles();
     }
 

@@ -5,20 +5,27 @@ import net.minecraft.util.Util;
 
 public final class TooltipAnimation {
 
-    private static final float OPEN_TIME = 140f;
-    private static final float CLOSE_TIME = 110f;
+    private static final float OPEN_TIME = 160f;
+    private static final float CLOSE_TIME = 160f;
     private static final float RESIZE_TIME = 45f;
 
     private static float open;
     private static float width;
     private static float height;
     private static long lastTime;
+    private static float alpha = 1f;
 
     public static int width() { return Math.round(width); }
 
     public static int height() { return Math.round(height); }
 
     public static float scale() { return 0.8f + 0.2f * Easing.EASE_OUT_CUBIC.compute(open); }
+
+    public static float alpha() { return alpha; }
+
+    public static void beginFade() { alpha = open; }
+
+    public static void endFade() { alpha = 1f; }
 
     public static boolean isClosed() { return open <= 0f; }
 
