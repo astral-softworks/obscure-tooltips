@@ -1,7 +1,7 @@
 package dev.obscuria.tooltips.client.tooltip.particle;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import dev.obscuria.tooltips.client.color.ARGB;
 import dev.obscuria.tooltips.client.tooltip.element.QuadPalette;
 import net.minecraft.client.gui.GuiGraphicsExtractor;

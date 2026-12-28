@@ -1,10 +1,11 @@
 package dev.obscuria.tooltips.client.tooltip.element.effect;
 
 import com.mojang.serialization.MapCodec;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-import com.mojang.renderpearl.api.pipeline.ColorTargetState;
-import com.mojang.renderpearl.api.pipeline.BlendFunction;
-import com.mojang.renderpearl.api.pipeline.BlendFactor;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.blaze3d.pipeline.ColorTargetState;
+import com.mojang.blaze3d.pipeline.BlendFunction;
+import com.mojang.blaze3d.platform.SourceFactor;
+import com.mojang.blaze3d.platform.DestFactor;
 import net.minecraft.client.renderer.RenderPipelines;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.obscuria.tooltips.client.color.ARGB;
@@ -61,7 +62,7 @@ public record RayGlowEffect(
         TEXTURE = ObscureTooltips.key("textures/gui/effect/ray_glow.png");
         PIPELINE = RenderPipeline.builder(RenderPipelines.GUI_TEXTURED_SNIPPET)
                 .withLocation(ObscureTooltips.key("gui/ray_glow"))
-                .withColorTargetState(new ColorTargetState(new BlendFunction(BlendFactor.ONE, BlendFactor.ONE)))
+                .withColorTargetState(new ColorTargetState(new BlendFunction(SourceFactor.ONE, DestFactor.ONE)))
                 .build();
         CODEC = RecordCodecBuilder.mapCodec(codec -> codec.group(
                 ARGB.CODEC.fieldOf("primary_color").forGetter(RayGlowEffect::primaryColor),

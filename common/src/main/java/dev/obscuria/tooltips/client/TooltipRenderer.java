@@ -54,7 +54,7 @@ public final class TooltipRenderer {
 
         TooltipScroll.update(state, 6 + height, graphics.guiHeight());
 
-        final var screen = Minecraft.getInstance().gui.screen();
+        final var screen = Minecraft.getInstance().screen;
         if (screen != lastScreen) TooltipAnimation.reset();
 
         lastComponents = components;
@@ -73,7 +73,7 @@ public final class TooltipRenderer {
     }
 
     public static void renderClosing(GuiGraphicsExtractor graphics, Screen screen) {
-        if (screen != Minecraft.getInstance().gui.screen()) return;
+        if (screen != Minecraft.getInstance().screen) return;
         if (rendered) {
             rendered = false;
             return;

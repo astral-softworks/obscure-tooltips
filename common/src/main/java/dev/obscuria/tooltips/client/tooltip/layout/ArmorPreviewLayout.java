@@ -7,7 +7,7 @@ import dev.obscuria.tooltips.client.component.SplitComponent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.nautilus.Nautilus;
@@ -62,8 +62,8 @@ public final class ArmorPreviewLayout extends AbstractHeaderLayout<ArmorPreviewL
             if (level == null) return null;
             final var equippable = stack.get(DataComponents.EQUIPPABLE);
             final var entity = equippable != null && isNautilusArmor(equippable)
-                    ? new Nautilus(EntityTypes.NAUTILUS, level)
-                    : new ArmorStand(EntityTypes.ARMOR_STAND, level);
+                    ? new Nautilus(EntityType.NAUTILUS, level)
+                    : new ArmorStand(EntityType.ARMOR_STAND, level);
             entity.setId(-1);
             if (equippable != null) entity.setItemSlot(equippable.slot(), stack);
             return entity;
@@ -72,7 +72,7 @@ public final class ArmorPreviewLayout extends AbstractHeaderLayout<ArmorPreviewL
         private boolean isNautilusArmor(Equippable equippable) {
             return equippable.slot() == EquipmentSlot.BODY
                     && equippable.allowedEntities().isPresent()
-                    && equippable.allowedEntities().get().contains(EntityTypes.NAUTILUS.builtInRegistryHolder());
+                    && equippable.allowedEntities().get().contains(EntityType.NAUTILUS.builtInRegistryHolder());
         }
     }
 }

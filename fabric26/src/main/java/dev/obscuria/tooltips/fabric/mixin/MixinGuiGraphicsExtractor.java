@@ -34,7 +34,7 @@ public abstract class MixinGuiGraphicsExtractor {
     }
 
     @Inject(
-            method = "setTooltipForNextFrameInternal(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;ZZ)V",
+            method = "setTooltipForNextFrameInternal(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;Z)V",
             at = @At(value = "FIELD", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;deferredTooltip:Ljava/lang/Runnable;", opcode = Opcodes.PUTFIELD, shift = At.Shift.AFTER))
     private void deferStack(CallbackInfo info) {
         final var stack = TooltipStack.current;
@@ -47,7 +47,7 @@ public abstract class MixinGuiGraphicsExtractor {
     }
 
     @Inject(method = "tooltip", at = @At("HEAD"), cancellable = true)
-    private void renderTooltip(Font font, List<ClientTooltipComponent> components, int x, int y, ClientTooltipPositioner positioner, @Nullable Identifier style, boolean extraSpace, CallbackInfo info) {
+    private void renderTooltip(Font font, List<ClientTooltipComponent> components, int x, int y, ClientTooltipPositioner positioner, @Nullable Identifier style, CallbackInfo info) {
         if (TooltipRenderer.render((GuiGraphicsExtractor) (Object) this, font, components, TooltipStack.current, x, y, positioner)) info.cancel();
     }
 }

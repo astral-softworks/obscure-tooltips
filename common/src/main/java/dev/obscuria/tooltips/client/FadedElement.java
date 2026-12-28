@@ -1,7 +1,7 @@
 package dev.obscuria.tooltips.client;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import dev.obscuria.tooltips.ObscureTooltips;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
@@ -42,7 +42,6 @@ public record FadedElement(GuiElementRenderState element, float alpha) implement
         @Override public VertexConsumer setUv(float u, float v) { consumer.setUv(u, v); return this; }
         @Override public VertexConsumer setUv1(int u, int v) { consumer.setUv1(u, v); return this; }
         @Override public VertexConsumer setUv2(int u, int v) { consumer.setUv2(u, v); return this; }
-        @Override public VertexConsumer setUv3(float u, float v) { consumer.setUv3(u, v); return this; }
         @Override public VertexConsumer setNormal(float x, float y, float z) { consumer.setNormal(x, y, z); return this; }
         @Override public VertexConsumer setLineWidth(float width) { consumer.setLineWidth(width); return this; }
     }
