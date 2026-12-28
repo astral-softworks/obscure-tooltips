@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_25",
   "client": [
     "ClientTextTooltipAccessor",
+    "MixinGuiRenderStateNode",
     "MixinMouseHandler"
   ],
   "injectors": { "defaultRequire": 1 }

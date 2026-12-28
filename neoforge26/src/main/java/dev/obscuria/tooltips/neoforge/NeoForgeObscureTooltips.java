@@ -1,0 +1,57 @@
+package dev.obscuria.tooltips.neoforge;
+
+import dev.obscuria.tooltips.ObscureTooltips;
+import dev.obscuria.tooltips.client.TooltipRenderer;
+import dev.obscuria.tooltips.client.tooltip.element.effect.RayGlowEffect;
+import dev.obscuria.tooltips.client.registry.TooltipRegistries;
+import dev.obscuria.tooltips.client.registry.TooltipManager;
+import dev.obscuria.tooltips.config.ClientConfig;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackSource;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
+import net.neoforged.neoforge.client.event.RenderTooltipEvent;
+import net.neoforged.neoforge.client.event.ScreenEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
+
+@Mod(value = ObscureTooltips.MODID, dist = Dist.CLIENT)
+public final class NeoForgeObscureTooltips {
+
+    public NeoForgeObscureTooltips(IEventBus modBus, ModContainer container) {
+        container.registerConfig(ModConfig.Type.CLIENT, ClientConfig.SPEC, "obscuria/obscure_tooltips-client.toml");
+        TooltipRegistries.init();
+        modBus.addListener(this::reload);
+        modBus.addListener(this::packs);
+        modBus.addListener(this::pipelines);
+        NeoForge.EVENT_BUS.addListener(this::tooltip);
+        NeoForge.EVENT_BUS.addListener(this::screenRendered);
+    }
+
+    private void reload(AddClientReloadListenersEvent event) {
+        event.addListener(ObscureTooltips.key("styles"), TooltipManager.INSTANCE);
+    }
+
+    private void packs(AddPackFindersEvent event) {
+        event.addPackFinders(ObscureTooltips.key("packs/vibrant_tooltips"), PackType.CLIENT_RESOURCES, Component.literal("Vibrant Tooltips"), PackSource.BUILT_IN, true, Pack.Position.TOP);
+    }
+
+    private void pipelines(RegisterRenderPipelinesEvent event) {
+        event.registerPipeline(RayGlowEffect.PIPELINE);
+    }
+
+    private void screenRendered(ScreenEvent.Render.Post event) {
+        TooltipRenderer.renderClosing(event.getGuiGraphics(), event.getScreen());
+    }
+
+    private void tooltip(RenderTooltipEvent.Pre event) {
+        if (TooltipRenderer.render(event.getGraphics(), event.getFont(), event.getComponents(), event.getItemStack(), event.getX(), event.getY(), event.getTooltipPositioner())) event.setCanceled(true);
+    }
+}

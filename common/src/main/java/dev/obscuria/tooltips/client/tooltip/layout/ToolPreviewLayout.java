@@ -41,6 +41,7 @@ public final class ToolPreviewLayout extends AbstractHeaderLayout<ToolPreviewLay
             super(stack);
             var level = Minecraft.getInstance().level;
             entity = level == null ? null : new ItemEntity(level, 0, 0, 0, stack.copyWithCount(1));
+            if (entity != null) entity.setId(-1);
         }
     }
 }

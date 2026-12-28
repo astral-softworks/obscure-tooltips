@@ -58,7 +58,7 @@ public interface GraphicUtils {
         public Mesh(GuiGraphicsExtractor graphics) {
             this.graphics = graphics;
             this.pose = new Matrix3x2f(graphics.pose());
-            this.scissor = graphics.peekScissorStack();
+            this.scissor = graphics.scissorStack.peek();
         }
 
         public void vertex(float x, float y, ARGB color) {
@@ -78,7 +78,7 @@ public interface GraphicUtils {
             int x = (int) Math.floor(minX), y = (int) Math.floor(minY);
             bounds = new ScreenRectangle(x, y, (int) Math.ceil(maxX) - x, (int) Math.ceil(maxY) - y).transformMaxBounds(pose);
             if (scissor != null) bounds = bounds.intersection(scissor);
-            if (bounds != null) graphics.submitGuiElementRenderState(this);
+            if (bounds != null) graphics.guiRenderState.addGuiElement(this);
         }
 
         @Override public void buildVertices(VertexConsumer consumer) {

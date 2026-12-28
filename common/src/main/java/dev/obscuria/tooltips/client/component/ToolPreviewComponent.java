@@ -3,6 +3,7 @@ package dev.obscuria.tooltips.client.component;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.entity.state.ItemEntityRenderState;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.item.ItemEntity;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Quaternionf;
@@ -20,9 +21,8 @@ public record ToolPreviewComponent(ItemStack stack, @Nullable ItemEntity entity)
         if (entity != null) {
             var state = Minecraft.getInstance().getEntityRenderDispatcher().extractEntity(entity, 1f);
             if (state instanceof ItemEntityRenderState item) {
-                item.ageInTicks = (System.currentTimeMillis() % 60000L) / 50f;
-                item.bobOffset = 0f;
-                item.shouldBob = false;
+                item.ageInTicks = -(System.currentTimeMillis() % 60000L) / 50f - 10f * Mth.PI;
+                item.bobOffset = -Mth.HALF_PI - item.ageInTicks / 10f;
                 item.lightCoords = 15728880;
                 var orientation = new Quaternionf().rotateZ((float) Math.PI).rotateX((float) Math.toRadians(-30));
                 graphics.entity(item, 50f, new Vector3f(0f, 0.3f, 0f), orientation, null, x, y, x + 40, y + 64);

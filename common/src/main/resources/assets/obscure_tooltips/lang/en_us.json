@@ -7,6 +7,8 @@
   "obscure_tooltips.configuration.section.obscuria.obscure.tooltips.client.toml.title": "Obscure Tooltips",
   "obscure_tooltips.configuration.enabled": "Enabled",
   "obscure_tooltips.configuration.enabled.tooltip": "Whether Obscure Tooltips should be active at all.",
+  "obscure_tooltips.configuration.animationsEnabled": "Animations Enabled",
+  "obscure_tooltips.configuration.animationsEnabled.tooltip": "Whether tooltips should animate when they appear, disappear and change size.",
   "obscure_tooltips.configuration.labelsEnabled": "Labels Enabled",
   "obscure_tooltips.configuration.labelsEnabled.tooltip": "Whether Obscure Tooltips should display the second line in the tooltip header.",
   "obscure_tooltips.configuration.shadowsEnabled": "Shadows Enabled",

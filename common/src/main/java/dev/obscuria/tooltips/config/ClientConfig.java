@@ -10,6 +10,7 @@ import java.util.List;
 public final class ClientConfig {
 
     public static final ConfigValue<Boolean> ENABLED;
+    public static final ConfigValue<Boolean> ANIMATIONS_ENABLED;
     public static final ConfigValue<Boolean> LABELS_ENABLED;
     public static final ConfigValue<Boolean> SHADOWS_ENABLED;
     public static final ConfigValue<Double> SHADOW_OPACITY;
@@ -66,6 +67,9 @@ public final class ClientConfig {
         ENABLED = builder
                 .comment("Whether Obscure Tooltips should be active at all.")
                 .define("enabled", true);
+        ANIMATIONS_ENABLED = builder
+                .comment("Whether tooltips should animate when they appear, disappear and change size.")
+                .define("animationsEnabled", true);
         LABELS_ENABLED = builder
                 .comment("Whether Obscure Tooltips should display the second line in the tooltip header.")
                 .define("labelsEnabled", true);
